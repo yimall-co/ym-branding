@@ -1,0 +1,63 @@
+# Yimall Branding
+
+Yimall is a technology company operating as a software factory and Software as a Service (SaaS) provider. Its products include a digital marketplace. This repository holds its brand assets and documentation.
+
+## Start here
+
+| I need to... | Go to |
+| --- | --- |
+| Apply the brand in a product, website, or AI-generated interface | [`DESIGN.md`](DESIGN.md) |
+| Check an official brand rule | [Brand manual (PDF, in Spanish)](brand-manual/yimall-essential-brand-manual.pdf) |
+| Download a logo | [`primary-logo/`](primary-logo/), [`logo-versions/`](logo-versions/), or [`isotype/`](isotype/) |
+
+The brand manual is binding, except where a [brand decision](DESIGN.md#brand-decisions) recorded in `DESIGN.md` replaces it. `DESIGN.md` also lists the pending work.
+
+Official domain: `yimall.co`
+
+## Contents
+
+| Path | Description |
+| --- | --- |
+| [`DESIGN.md`](DESIGN.md) | Design system: tokens and usage rules for people and AI agents |
+| [`brand-manual/`](brand-manual/) | Essential brand manual |
+| [`primary-logo/`](primary-logo/) | Primary (vertical) logo |
+| [`logo-versions/`](logo-versions/) | Horizontal logo version |
+| [`isotype/`](isotype/) | Symbol (`isotype-*`) and distinctive element (`element-*`) |
+| [`colors/`](colors/) | Color palette with HEX, RGB, and CMYK values |
+| [`typography/`](typography/) | Montserrat font family |
+| [`mockups/`](mockups/) | Brand application mockups |
+
+## Brand at a glance
+
+| Color | Hex | Role |
+| --- | --- | --- |
+| Deep purple | `#1C0832` | Primary |
+| Medium purple | `#402D63` | Support and hierarchy |
+| Warm white | `#F5F1EB` | Clarity and balance |
+
+The typeface is **Montserrat**. The "mall" wordmark is a custom drawing, so always use the logo files instead of typing it.
+
+## Choosing a logo file
+
+Logo and isotype folders provide `png/` and `svg/` files, each with a `negative/` subfolder for the black and white variants.
+
+| Background | Use |
+| --- | --- |
+| Light | `*-purple` or `*-light-purple` |
+| Purple | `*-warm-white` or `negative/*-white` |
+| One-color printing | `negative/*-black` or `negative/*-white` |
+
+- Prefer SVG. Use PNG where SVG is not supported.
+- `light-purple` in file names is the color the manual calls "Morado medio" (medium purple).
+- `isotype-black.svg` and `isotype-white.svg` contain embedded bitmaps, so they may lose quality when enlarged.
+- Below 64px, use the distinctive element (`element-*`) instead of the symbol.
+- Keep the original proportions and colors, and never add shadows. Gradients are allowed only as described in `DESIGN.md`. See [`DESIGN.md`](DESIGN.md#logo) for minimum sizes and clear space.
+
+## Repository conventions
+
+- Name asset files and folders in English, using `kebab-case`: `logo-horizontal-warm-white.svg`. `README.md`, `DESIGN.md`, and `CLAUDE.md` keep their standard names.
+- Every change requires human review and approval before it is committed.
+
+## Licenses
+
+Montserrat is distributed under the [SIL Open Font License](typography/montserrat/ofl.txt). No license is defined yet for the Yimall brand assets.
