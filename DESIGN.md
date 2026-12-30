@@ -308,18 +308,10 @@ The marketplace copy applies only to the marketplace.
 - **Small sizes (Decision, 2026-12-30):** use the symbol from 24px tall, including navigation bars and app icons. Below that, use the distinctive element, as in a 16px favicon. This replaces the manual's 64px minimum.
 - **Gradient (Decision):** the logo may use a gradient within the purple range. This replaces the manual's ban on effects for gradients only. Shadows and other effects are still forbidden.
 - **Gradient details (Proposed):** on light backgrounds, go from medium purple to deep purple. On purple backgrounds, start from warm white and keep every part of the mark at 3:1 or higher against the background. Use solid colors for small sizes and one-color printing. No official gradient files exist yet.
-- **Empty canvas in the files (measured 2026-12-30):** the SVG canvases are larger than the artwork, so the width set in CSS is not the width of the logo. The minimum sizes above refer to the artwork. Until the files are exported again, crop the `viewBox`:
-
-| File | Artwork share of canvas width | Cropped `viewBox` |
-| --- | --- | --- |
-| `isotype-purple.svg` | 48% | `0 0 1430 2057` |
-| `element-purple.svg` | 28% | `922 0 1060 1064` |
-| `logo-horizontal-purple.svg` | 100% (46% of the height) | `0 558 2094 943` |
-| `logo-vertical-purple.svg` | 55% | `466 0 1162 2059` |
-
+- **Files have no margin:** every SVG and PNG is cropped to the artwork, so the size set in CSS is the size of the logo. Add the clear space in the layout.
 - **First contact (Proposed):** the symbol alone is not easily read as "Yi". Wherever someone may not know the brand, write "Yimall" as text near the logo, and always set the accessible name to "Yimall". On account screens, the page title and the address already do this.
 
-Prefer SVG. The exceptions are `isotype-black.svg` and `isotype-white.svg`, which contain embedded bitmaps. For a vector symbol, use `isotype-purple.svg` or `isotype-warm-white.svg`.
+Prefer SVG. All color versions of a logo share the same geometry. PNG files measure 2160px on their longest side.
 
 ## Colors
 
@@ -598,7 +590,7 @@ Made by the brand owner on 2026-12-02:
 Needs production:
 
 - **Hero material:** at least three strong pieces, one each for software, video, and marketing.
-- **Logo files:** export every SVG and PNG cropped to the artwork, redraw `isotype-black.svg` and `isotype-white.svg` as vectors, straighten the edges of the symbol against its grid, and produce the gradient versions.
+- **Logo files:** straighten the edges of the symbol against its grid, and produce the gradient versions.
 - **Web files:** favicon, app icons, social sharing image, and Montserrat in WOFF2.
 - **Animated logo:** the convergence sequence, for video and for the website.
 - **Mockups:** replace the shopping bags, delivery boxes, and marketplace screens with software, video, and campaign pieces. Keep the current ones for the marketplace. Replace `yimall.com` and `yimall.com.co` with `yimall.co`, and `contacto@yimall.com` with `hola@yimall.co`.

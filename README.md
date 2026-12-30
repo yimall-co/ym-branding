@@ -50,7 +50,7 @@ Logo and isotype folders provide `png/` and `svg/` files, each with a `negative/
 
 - Prefer SVG. Use PNG where SVG is not supported.
 - `light-purple` in file names is the color the manual calls "Morado medio" (medium purple).
-- `isotype-black.svg` and `isotype-white.svg` contain embedded bitmaps, so they may lose quality when enlarged.
+- Files have no margin around the artwork, so add the clear space in your layout.
 - Below 24px tall, use the distinctive element (`element-*`) instead of the symbol.
 - Keep the original proportions and colors, and never add shadows. Gradients are allowed only as described in `DESIGN.md`. See [`DESIGN.md`](DESIGN.md#logo) for minimum sizes and clear space.
 
