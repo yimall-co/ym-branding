@@ -303,13 +303,15 @@ The marketplace copy applies only to the marketplace.
 
 | Background | Logo files |
 | --- | --- |
-| Warm white or white | `*-purple`, `*-light-purple` |
-| Deep or medium purple | `*-warm-white`, `negative/*-white` |
+| Warm white or white | `*-purple`, `*-light-purple`, `*-purple-gradient` |
+| Deep or medium purple | `*-warm-white`, `*-warm-white-gradient`, `negative/*-white` |
 | One-color printing | `negative/*-black`, `negative/*-white` |
 
 - **Small sizes (Decision, 2026-12-30):** use the symbol from 24px tall, including navigation bars and app icons. Below that, use the distinctive element, as in a 16px favicon. This replaces the manual's 64px minimum.
 - **Gradient (Decision):** the logo may use a gradient within the purple range. This replaces the manual's ban on effects for gradients only. Shadows and other effects are still forbidden.
-- **Gradient details (Proposed):** on light backgrounds, go from medium purple to deep purple. On purple backgrounds, start from warm white and keep every part of the mark at 3:1 or higher against the background. Use solid colors for small sizes and one-color printing. No official gradient files exist yet.
+- **Gradient details (Proposed):** both gradients run diagonally, from the top left to the bottom right of the whole mark. Use solid colors for small sizes and one-color printing.
+  - On light backgrounds, `*-purple-gradient` goes from medium purple to deep purple.
+  - On purple backgrounds, `*-warm-white-gradient` goes from warm white to `#C4B5E0`. Its lowest contrast is 6.22:1, on medium purple. This is the only use of an interface tint in the logo.
 - **Files have no margin:** every SVG and PNG is cropped to the artwork, so the size set in CSS is the size of the logo. Add the clear space in the layout.
 - **First contact (Proposed):** the symbol alone is not easily read as "Yi". Wherever someone may not know the brand, write "Yimall" as text near the logo, and always set the accessible name to "Yimall". On account screens, the page title and the address already do this.
 
@@ -396,7 +398,7 @@ The orange stars, red hearts, and indigo prices in the marketplace mockups are n
 - `display-xl` is for the hero only: `clamp(44px, 8vw, 96px)`. Scale `display` with `clamp(36px, 5vw, 56px)`.
 - Write headings in sentence case. Uppercase belongs to the manual's print layouts and to short outlined tags.
 - `code-md` is only for code, keys, and one-time codes.
-- Serve the variable font from Yimall's own domain as WOFF2, limited to Latin characters, with `font-display: swap`. The repository has only TTF files today.
+- Serve the variable font from Yimall's own domain as WOFF2, limited to Latin characters, with `font-display: swap`. The files are in [`typography/montserrat/web/`](typography/montserrat/web/), and the [web package](web/) explains how to load them.
 
 ## Layout
 
@@ -527,7 +529,7 @@ The tokens above are normative for this file. All component values are **Propose
 - **Case study:** one large image or video with its title and one line below it. No shadow and no box.
 - **Product tile:** product icon, name, one-line description, and "de Yimall". The accent color stays in the icon.
 - **Account screens:** Yimall horizontal logo on warm white, then a single white card. No product colors. If the request comes from a product, name it in text.
-- **App icon:** light symbol on a purple gradient, as in the mockups.
+- **App icon:** warm white symbol on a gradient from medium to deep purple. The icons, favicon, and social sharing image are in the [web package](web/).
 - **Icons:** thin line icons with rounded ends. No official icon set exists.
 - **Focus (Proposed):** a 2px outline with a 2px offset, deep purple on light backgrounds and warm white on purple.
 
@@ -592,8 +594,7 @@ Made by the brand owner on 2026-12-02:
 Needs production:
 
 - **Hero material:** at least three strong pieces, one each for software, video, and marketing.
-- **Logo files:** straighten the edges of the symbol against its grid, and produce the gradient versions.
-- **Web files:** favicon, app icons, social sharing image, and Montserrat in WOFF2.
+- **Logo files:** straighten the edges of the symbol against its grid. Afterwards, export again the logos, the web package, the manual, and the mockups.
 - **Animated logo:** the convergence sequence, for video and for the website.
-- **Color sheet:** add mango and the interface colors to `colors/yimall-colors.png`, and test the CMYK values of mango in print.
+- **Mango in print:** test and define its CMYK values, then add them here, to the color sheet, and to the manual.
 - **Real content for mockups:** the website, video, and campaign pieces are samples made from the brand itself. Replace them with real work as it becomes available.

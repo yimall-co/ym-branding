@@ -8,6 +8,7 @@ Yimall is a technology suite of digital services and products. It offers custom 
 | --- | --- |
 | Apply the brand in a product, website, or AI-generated interface | [`DESIGN.md`](DESIGN.md) |
 | Share the brand rules with a client or supplier | [Brand manual (PDF, in Spanish)](manual/yimall-essential-brand-manual.pdf) |
+| Set up a website or application | [Web package](web/) |
 | Download a logo | [`primary-logo/`](primary-logo/), [`logo-versions/`](logo-versions/), or [`isotype/`](isotype/) |
 
 `DESIGN.md` is the main reference, and the brand manual follows it. If they differ, `DESIGN.md` wins. It also lists the pending work.
@@ -19,12 +20,14 @@ Official domain: `yimall.co`. Official email: `hola@yimall.co`
 | Path | Description |
 | --- | --- |
 | [`DESIGN.md`](DESIGN.md) | Design system: tokens and usage rules for people and AI agents |
+| [`AGENTS.md`](AGENTS.md) | Context and working rules for AI agents, in Spanish. `CLAUDE.md` only imports it |
 | [`manual/`](manual/) | Essential brand manual, second edition, and its editable [source](manual/source/) |
 | [`primary-logo/`](primary-logo/) | Primary (vertical) logo |
 | [`logo-versions/`](logo-versions/) | Horizontal logo version |
 | [`isotype/`](isotype/) | Symbol (`isotype-*`) and distinctive element (`element-*`) |
-| [`colors/`](colors/) | Color palette with HEX, RGB, and CMYK values |
-| [`typography/`](typography/) | Montserrat font family |
+| [`web/`](web/) | Favicon, app icons, social sharing image, and how to install them |
+| [`colors/`](colors/) | Color sheet with HEX, RGB, and CMYK values, and the interface colors |
+| [`typography/`](typography/) | Montserrat font family, with WOFF2 files for the web |
 | [`mockups/`](mockups/) | Brand application mockups. The ones in `marketplace/` are only for that product, and must not be published until it has its own name |
 
 ## Brand at a glance
@@ -44,8 +47,8 @@ Logo and isotype folders provide `png/` and `svg/` files, each with a `negative/
 
 | Background | Use |
 | --- | --- |
-| Light | `*-purple` or `*-light-purple` |
-| Purple | `*-warm-white` or `negative/*-white` |
+| Light | `*-purple`, `*-light-purple`, or `*-purple-gradient` |
+| Purple | `*-warm-white`, `*-warm-white-gradient`, or `negative/*-white` |
 | One-color printing | `negative/*-black` or `negative/*-white` |
 
 - Prefer SVG. Use PNG where SVG is not supported.
@@ -56,7 +59,7 @@ Logo and isotype folders provide `png/` and `svg/` files, each with a `negative/
 
 ## Repository conventions
 
-- Name asset files and folders in English, using `kebab-case`: `logo-horizontal-warm-white.svg`. `README.md`, `DESIGN.md`, and `CLAUDE.md` keep their standard names.
+- Name asset files and folders in English, using `kebab-case`: `logo-horizontal-warm-white.svg`. `README.md`, `DESIGN.md`, `AGENTS.md`, and `CLAUDE.md` keep their standard names.
 - Every change requires human review and approval before it is committed.
 
 ## Licenses

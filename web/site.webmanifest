@@ -1,0 +1,27 @@
+{
+	"name": "Yimall",
+	"short_name": "Yimall",
+	"lang": "es",
+	"start_url": "/",
+	"display": "browser",
+	"background_color": "#F5F1EB",
+	"theme_color": "#1C0832",
+	"icons": [
+		{
+			"src": "/icon-192.png",
+			"sizes": "192x192",
+			"type": "image/png"
+		},
+		{
+			"src": "/icon-512.png",
+			"sizes": "512x512",
+			"type": "image/png"
+		},
+		{
+			"src": "/icon-maskable-512.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "maskable"
+		}
+	]
+}

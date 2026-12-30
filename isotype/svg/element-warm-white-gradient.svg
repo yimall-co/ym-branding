@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1058.84" height="1059.33" viewBox="0 0 1058.84 1059.33" fill="url(#yimall-element-warm-white-gradient)">
+	<defs>
+		<linearGradient id="yimall-element-warm-white-gradient" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1058.84" y2="1059.33">
+			<stop stop-color="#f5f1eb"/>
+			<stop offset="1" stop-color="#c4b5e0"/>
+		</linearGradient>
+	</defs>
+	<path d="M0 322.93v736.38c245.3 0 490.59 0.02 735.89 0.02 178.34 0 322.92-144.57 322.93-322.91 0-245.47 0.02-490.94 0.02-736.41h-735.92c-178.34 0-322.92 144.58-322.92 322.92Z"/>
+</svg>

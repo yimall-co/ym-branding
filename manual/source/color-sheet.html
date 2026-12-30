@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es"><meta charset="utf-8"><title>Yimall. Paleta de color</title>
+<!-- Source of ../../colors/yimall-colors.png, 2160 x 2160. Values from ../../DESIGN.md -->
+<link rel="stylesheet" href="kit.css"><script src="kit.js"></script>
+<style>body{position:relative;width:2160px;height:2160px;overflow:hidden;background:#fff}
+.col{position:absolute;top:110px;width:420px}.card{border:2px solid var(--deep);border-radius:24px;height:470px;padding:38px 46px;font-size:32px;line-height:1.55}
+.card div{display:flex;justify-content:space-between}.card b{font-weight:700}
+.pill{margin:46px 0;height:210px;border-radius:105px;display:grid;place-content:center;text-align:center;line-height:1.25;font-size:30px;font-weight:700}.pill span{font-size:50px}
+.arch{position:relative;height:510px;overflow:hidden}
+h2{position:absolute;left:120px;font-size:34px;font-weight:700}
+.s{position:absolute;top:1590px;width:246px;font-size:23px;line-height:1.4}.s i{display:block;height:150px;border-radius:30px;margin-bottom:22px}.s b{font-size:26px}
+</style><body><script>
+const C=[['Blanco cálido','#F5F1EB',[4.83,5.35,8.76,0],[245,241,235],1],['Morado medio','#402D63',[88.17,92.84,27.31,19.28],[64,45,99]],['Morado profundo','#1C0832',[99.12,100,42.94,61.62],[28,8,50]],['Mango','#FFB23E',null,[255,178,62],1]];
+const f=n=>String(n).replace('.',',');
+const row=(k,v)=>`<div><b>${k}</b><span>${f(v)}</span></div>`;
+const I=[['Borde suave','#DDD4EC','Divisores decorativos'],['Texto secundario','#C4B5E0','Sobre fondos púrpura'],['Borde de campo','#6F56A0','Formularios en fondo claro'],['Éxito','#1B6B3A','Estado'],['Advertencia','#8A4B00','Estado'],['Error','#B3261E','Estado'],['Información','#1F5FA8','Estado']];
+document.body.innerHTML=C.map(([n,h,k,r,l],i)=>`<div class="col" style="left:${120+i*500}px"><div class="card">${k?['C','M','Y','K'].map((x,j)=>row(x,k[j])).join(''):`<div style="height:198px;display:block"><b>CMYK</b><p style="font-size:25px;line-height:1.35;margin-top:10px">Por definir con prueba de impresión</p></div>`}<div style="height:36px"></div>${['R','G','B'].map((x,j)=>row(x,r[j])).join('')}</div>
+<div class="pill" style="background:${h};color:${l?'#1C0832':'#F5F1EB'};${i?'':'box-shadow:inset 0 0 0 2px #DDD4EC'}">${n}<span>${h}</span></div><div class="arch">${arch(416,508,h,`left:2px;top:2px;${i?'':'filter:drop-shadow(0 0 1.5px #6F56A0)'}`)}</div></div>`).join('')
++`<h2 style="top:1505px">Solo para interfaces</h2>`+I.map(([n,h,u],i)=>`<div class="s" style="left:${120+i*279}px"><i style="background:${h}"></i><b>${n}</b><br>${h}<br>${u}</div>`).join('')
++`<p style="position:absolute;left:120px;right:120px;bottom:90px;font-size:27px;line-height:1.5">El mango va en un solo elemento por pantalla, como relleno con texto morado profundo, y nunca en el logo oficial. Los colores de estado van siempre con un ícono o un texto.</p>`;
+</script></body></html>
