@@ -231,23 +231,25 @@ components:
 Where each rule comes from:
 
 - **Decision**: made by the brand owner, with its date. Binding, and listed under [Brand Decisions](#brand-decisions).
-- **Manual**: stated in the [2026 brand manual](manual/yimall-essential-brand-manual.pdf) or [color sheet](colors/yimall-colors.png). Binding.
+- **Manual**: taken from the first edition of the brand manual (2026) or the [color sheet](colors/yimall-colors.png). Binding.
 - **Observed**: seen in the manual's layouts or the [mockups](mockups/), but not written as a rule.
 - **Proposed**: added here so the system can be used in interfaces. Open to change.
 
 If rules conflict, a Decision wins over the Manual, and the Manual wins over everything else. Between two Decisions, the newer one wins.
 
+**Decision (2026-12-30).** This file is the main reference for the brand. The [brand manual, second edition](manual/yimall-essential-brand-manual.pdf) presents these rules in Spanish for clients and suppliers. If the two differ, this file wins and the manual must be corrected from its [source](manual/source/).
+
 The evidence behind the 2026-12-30 changes is in the [brand audit](../audit/AUDIT-002-marca-y-sistema-visual.md) (in Spanish, in the main Yimall repository).
 
 ## Overview
 
-**Decision (2026-12-30).** Yimall is a technology suite of digital services and products. It sells services under its own name and owns products that have their own brands but remain fully linked to Yimall. The marketplace described in the manual is one of those products.
+**Decision (2026-12-30).** Yimall is a technology suite of digital services and products. It sells services under its own name and owns products that have their own brands but remain fully linked to Yimall. The marketplace described in the first edition of the manual is one of those products.
 
 **Decision (2026-12-30).** Read "mall" as the idea behind the company: one place, many specialists. This keeps the manual's concept of convergence and only changes what converges, from stores to disciplines and products.
 
 The website has two audiences: companies that want to hire Yimall, and people who arrive from one of its products. Its first job is to start a sales conversation. Its second is to show the work.
 
-**Manual.** The symbol comes from convergence and grouping: many businesses in one digital space. Its enclosing, modular form conveys structure, connection, and unity. The inner blocks stand for the stores, products, and services inside the ecosystem. The brand is made to live in digital environments and should feel modern, technological, accessible, and trustworthy.
+**Manual.** The symbol comes from convergence and grouping. Its enclosing, modular form conveys structure, connection, and unity. The brand is made to live in digital environments and should feel modern, technological, accessible, and trustworthy.
 
 **Observed.** Layouts use large calm areas of warm white or deep purple, a few oversized shapes cropped from the symbol, and small, well-spaced text.
 
@@ -329,7 +331,7 @@ Prefer SVG. All color versions of a logo share the same geometry. PNG files meas
 
 Black and white are for the one-color logo files.
 
-**Proposed.** The `surface` and `on-*` tokens assign the palette to interface roles. `surface-raised` is white, as on the cards in the e-commerce mockup.
+**Proposed.** The `surface` and `on-*` tokens assign the palette to interface roles. `surface-raised` is white, as on the cards in the [marketplace mockups](mockups/marketplace/).
 
 Contrast ratios, calculated with the WCAG formula:
 
@@ -373,7 +375,7 @@ Contrast ratios, calculated with the WCAG formula:
 
 They are meant for light backgrounds. On purple, put the message on a light surface. Always pair the color with an icon or text.
 
-The orange stars, red hearts, and indigo prices in the e-commerce mockup are not brand colors.
+The orange stars, red hearts, and indigo prices in the marketplace mockups are not brand colors.
 
 ## Typography
 
@@ -487,7 +489,7 @@ Three shapes carry the identity:
 
 **Manual.** The manual has no voice section. Its brand attributes are modern, technological, accessible, and trustworthy.
 
-**Observed.** Spanish copy, informal "tú", and short, direct sentences. Examples from the mockups:
+**Observed.** Spanish copy, informal "tú", and short, direct sentences. Examples from the first mockups:
 
 - "Un solo lugar. Todo lo que buscas."
 - "Más opciones, un solo destino."
@@ -513,7 +515,7 @@ The tokens above are normative for this file. All component values are **Propose
 - **Primary button:** deep purple pill with warm white text. The mockups use pills in banners. Hover changes to medium purple.
 - **Accent button:** mango pill with deep purple text, for the single most important action on a screen.
 - **Button on dark:** warm white pill with deep purple text, for purple backgrounds.
-- **Banner:** medium purple panel with a short title and one action, as in the e-commerce mockup.
+- **Banner:** medium purple panel with a short title and one action, as in the marketplace mockups.
 - **Card:** white, rounded, with an optional soft shadow.
 - **Chip:** white by default and deep purple when selected, as in the category filters.
 - **Outlined tag:** pill with a 1px deep purple border and a short label, such as "SOBRE NOSOTROS".
@@ -552,7 +554,7 @@ The tokens above are normative for this file. All component values are **Propose
 - Don't write in mango on light backgrounds, and don't color the logo with it.
 - Don't add other accent colors to Yimall. Products have one each. Status colors are only for status messages.
 - Don't fill a layout with brand shapes. One large one is usually enough.
-- Don't use the manual's blurred black shapes or blurred numerals in digital pieces. They reduce legibility and are not part of the symbol.
+- Don't use the blurred black shapes or blurred numerals of the manual's first edition. They reduce legibility and are not part of the symbol.
 - Don't use shopping bags, boxes, carts, or marketplace screens to present the company.
 
 ## Brand Decisions
@@ -572,6 +574,7 @@ Made by the brand owner on 2026-12-30:
 | Link to Yimall | The line "de Yimall", the Yimall account, and an icon built on the distinctive-element shape. |
 | Marketplace | It gets its own name and brand when its development starts. Publish nothing with its current material until then. |
 | Email | `hola@yimall.co`. |
+| Main reference | This file. The brand manual follows it. Replaces the decision of 2026-12-02 that made the first PDF final. |
 | Voice | "Tú", plain verbs, and concrete deliverables. Opening line: "Construimos tu producto. Contamos su historia. Te ayudamos a venderlo." |
 | Website hero | The symbol as a window onto real work. |
 | Website | A landing page that is the starting point for sales and also a portfolio. |
@@ -583,7 +586,6 @@ Made by the brand owner on 2026-12-02:
 | Marketplace | It is one of Yimall's products, and its copy is used only there. |
 | Logo gradient | Allowed within the purple range. |
 | Domain | `yimall.co`. |
-| Brand manual | The PDF in this repository is the final version. |
 
 ## Pending Work
 
@@ -593,5 +595,5 @@ Needs production:
 - **Logo files:** straighten the edges of the symbol against its grid, and produce the gradient versions.
 - **Web files:** favicon, app icons, social sharing image, and Montserrat in WOFF2.
 - **Animated logo:** the convergence sequence, for video and for the website.
-- **Mockups:** replace the shopping bags, delivery boxes, and marketplace screens with software, video, and campaign pieces. Keep the current ones for the marketplace. Replace `yimall.com` and `yimall.com.co` with `yimall.co`, and `contacto@yimall.com` with `hola@yimall.co`.
-- **Manual, next edition:** rewrite "Concepto de marca" and "Experiencia de marca", add every decision listed above, and fix the title typo "CONTRUCCIÓN".
+- **Color sheet:** add mango and the interface colors to `colors/yimall-colors.png`, and test the CMYK values of mango in print.
+- **Real content for mockups:** the website, video, and campaign pieces are samples made from the brand itself. Replace them with real work as it becomes available.

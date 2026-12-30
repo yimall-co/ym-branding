@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Yimall. Manual esencial de marca</title>
+<!-- Source of ../yimall-essential-brand-manual.pdf. Rules come from ../../DESIGN.md. See README.md to build it. -->
+<link rel="stylesheet" href="kit.css"><script src="kit.js"></script>
+<style>
+@page{size:1920px 1080px;margin:0}
+.p{position:relative;width:1920px;height:1080px;overflow:hidden;background:#F8F5F1;break-after:page;break-inside:avoid;font-size:21px;line-height:1.5}
+.p:last-child{break-after:auto}
+.p.lines::before{content:"";position:absolute;left:44px;top:0;width:44px;height:1080px;border:solid #DDD6D2;border-width:0 3px}
+.p.dark{background:var(--deep);color:var(--warm)}
+.abs{position:absolute}.num{position:absolute;left:150px;top:150px;font-weight:800;font-size:236px;line-height:.8;letter-spacing:-.04em}
+.tt{position:absolute;left:158px;top:398px;width:430px;font-weight:500;font-size:44px;line-height:1.02;text-transform:uppercase}
+.tt small{display:block;font-size:inherit;color:#6F56A0}
+.pill{position:absolute;left:-10px;width:440px;height:50px;border:2.5px solid var(--deep);border-left:0;border-radius:0 25px 25px 0}
+.pill svg{position:absolute;right:26px;top:14px}
+.bd{position:absolute;left:158px;width:430px}.bd p+p,.tx p+p{margin-top:18px}
+b{font-weight:700}i.c,.cap{font-style:italic;font-size:19px}
+.folio.l{color:var(--warm)}.folio{position:absolute;right:56px;bottom:40px;font-size:18px;font-weight:600}
+.cap{border-top:2px solid currentColor;padding-top:10px}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;vertical-align:top;padding:17px 24px 17px 0;border-bottom:2px solid var(--subtle);line-height:1.4}th{font-weight:700;border-color:var(--deep)}
+.full img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.full p{position:absolute;left:0;bottom:56px;background:#F8F5F1;border-radius:0 40px 40px 0;padding:18px 44px 18px 90px;font-size:22px}
+.tile{position:absolute;border-radius:28px;display:grid;place-items:center}
+.mk{position:absolute;width:64px;height:64px}
+</style></head><body><script>
+const arrow='<svg width="46" height="20" viewBox="0 0 46 20"><path d="M1 10h43M35 2l9 8-9 8" fill="none" stroke="#1C0832" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const P=[],TOC=[];
+const page=(html,cls='')=>P.push(`<section class="p ${cls}">${html}${/full|nofolio/.test(cls)?'':`<span class="folio${P.length===2?" l":""}">${P.length+1}</span>`}</section>`);
+// Section page: number, title, pill and body text in the left column
+const sec=(n,title,lines,body,right,sub='')=>{if(n)TOC.push([n,(title).replace(/<br>/g,' '),P.length+1]);const y=398+lines*45+26;
+page(`${n?`<div class="num">${n}</div>`:''}<h2 class="tt">${title}${sub?`<small>${sub}</small>`:''}</h2><div class="pill" style="top:${y}px">${arrow}</div><div class="bd" style="top:${y+86}px">${body}</div>${right}`,'lines')};
+const at=(x,y,html,css='')=>`<div class="abs" style="left:${x}px;top:${y}px;${css}">${html}</div>`;
+const leaf=(c,css)=>`<svg viewBox="0 0 100 100" style="display:block;${css}"><path d="${LEAF}" fill="${c}"/></svg>`;
+const check='<svg class="mk" viewBox="0 0 64 64" fill="none" stroke="#1C0832" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="30"/><path d="M20 33l9 9 16-19"/></svg>',cross='<svg class="mk" viewBox="0 0 64 64" fill="none" stroke="#1C0832" stroke-width="2.5" stroke-linecap="round"><circle cx="32" cy="32" r="30"/><path d="M22 22l20 20M42 22L22 42"/></svg>';
+
+// 1 Cover
+page(`<svg class="abs" viewBox="0 0 100 100" style="left:900px;top:-160px;width:1240px"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#402D63"/><stop offset=".8" stop-color="#1C0832"/></linearGradient></defs><path d="${LEAF}" fill="url(#cg)"/></svg>
+${at(1240,235,symbol('#F5F1EB','#F5F1EB','#F5F1EB','width:400px'))}
+${at(158,396,'YIMALL','font-weight:800;font-size:150px;line-height:1;letter-spacing:-.04em')}
+${at(164,566,'Manual esencial<br>de marca','font-weight:500;font-size:46px;line-height:1.1;text-transform:uppercase')}
+<div class="pill" style="top:694px">${arrow}</div>${at(164,784,'2026, segunda edición','font-size:24px')}`,'lines nofolio');
+page('','lines');// 2 Contents, filled at the end
+
+sec('01','Concepto<br>de marca',2,`<p>El nombre lleva la idea dentro: un <b>mall</b> reúne en un mismo sitio a quienes son buenos en lo suyo.</p><p>Yimall hace eso con lo digital: <b>un solo lugar, muchos especialistas</b>.</p>`,
+`${arch(500,900,'grad','left:1500px;top:470px')}${at(720,150,'<b style="font-weight:800;font-size:84px;line-height:1.02;letter-spacing:-.03em;display:block">Una suite tecnológica de servicios y productos digitales</b>','width:940px')}
+${at(720,560,`<div class="tx"><p>El símbolo nace de la <b>convergencia</b>: piezas distintas que encajan y forman una sola figura.</p><p>Su forma modular y envolvente comunica <b>estructura, conexión y unidad</b>. Sus extremos redondeados la hacen cercana.</p><p>La marca se percibe <b>moderna, tecnológica, accesible y confiable</b>.</p></div>`,'width:640px;font-size:24px')}`);
+
+sec('','Las tres piezas<br>del símbolo',2,`<p>El símbolo tiene <b>tres piezas</b>. Cada una representa una línea de servicio.</p><p>Usa siempre esta relación cuando los servicios aparezcan juntos.</p><p>Un servicio nuevo debe caber en una de las tres líneas.</p>`,
+[['Construir','Software','Aplicaciones, sistemas y productos a la medida.','Base',1],['Contar','Contenido y video','Guion, grabación, edición y piezas para redes.','Bloque central',2],['Vender','Marketing','Campañas que llevan el producto a su público.','Arco',0]].map(([v,s,d,p,i],k)=>at(720+k*385,190,`${symbol(...[0,1,2].map(j=>j===i?'#1C0832':'#DDD4EC'),'width:280px;margin-bottom:44px')}<div class="cap" style="margin-bottom:16px">${p}</div><b style="font-weight:800;font-size:46px;line-height:1.1;letter-spacing:-.02em">${v}</b><p style="font-weight:700;margin:6px 0 8px;font-size:23px">${s}</p><p>${d}</p>`,'width:320px')).join(''));
+
+sec('02','Yimall y<br>sus productos',2,`<p>Yimall vende servicios con su nombre y es dueña de <b>productos con marca propia</b>.</p><p>Cada producto es reconocible por sí mismo y muestra siempre de dónde viene.</p><p>Las plataformas internas, como el inicio de sesión, usan la marca Yimall.</p>`,
+at(720,190,`<table><tr><th style="width:27%">Elemento</th><th style="width:30%">Yimall</th><th>Producto</th></tr>${[['Nombre y logo','Logo de Yimall','Propios. Nunca contienen ni alteran el símbolo de Yimall.'],['Color','Púrpuras, blanco cálido y mango','Un solo acento propio sobre los neutros compartidos.'],['Voz','La de la empresa','Adaptada a su público.'],['Firma','No aplica','«de Yimall» en la pantalla de inicio, el pie del sitio, «acerca de» y la ficha de la tienda.'],['Cuenta','La administra','Se entra con la cuenta Yimall, en pantallas con la marca Yimall.'],['Interfaz','Define tipografía, espaciado, colores de estado, foco y accesibilidad','Los hereda sin cambios.']].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table>`,'width:1060px;font-size:22px'));
+
+const G=['<path d="M30 62V38l20 14 20-14v24" />','<circle cx="50" cy="50" r="17"/><path d="M50 50l9-9"/>','<path d="M32 40h36M32 50h24M32 60h30"/>'];
+sec('','Firma e ícono<br>de producto',2,`<p>El ícono es el <b>dibujo propio</b> del producto dentro de la forma del elemento distintivo, rellena con su acento.</p><p>La forma muestra la familia; el dibujo y el color distinguen a cada uno.</p><p>«de Yimall» va en <b>Montserrat 600</b>, en un color, a 12 px o más y separada del logo del producto.</p>`,
+`${[['Producto A','#0B7A75',1],['Producto B','#C2417C',0],['Producto C','#B5521B',2]].map(([n,c,g],k)=>at(720+k*375,200,`<svg viewBox="0 0 100 100" style="width:300px;display:block"><path d="${LEAF}" fill="${c}"/><g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">${G[g]}</g></svg><b style="display:block;font-size:38px;margin-top:34px;line-height:1.1">${n}</b><span style="font-weight:600;font-size:24px">de Yimall</span>`)).join('')}
+${at(720,690,`<p class="cap" style="margin-bottom:20px">Nombres, dibujos y colores de muestra. Ningún producto real usa estos acentos.</p><p>El acento necesita un contraste de <b>4.5:1</b> con el texto que lleva encima y de <b>3:1</b> con el fondo. Debe distinguirse del púrpura, del mango, de los colores de estado y de los demás productos.</p>`,'width:1050px')}`);
+
+sec('03','Logotipo',1,`<p>El símbolo se lee «Yi» y la palabra se completa con «mall».</p><p>Las letras son un <b>dibujo propio</b>: usa siempre los archivos oficiales y nunca las escribas con una tipografía.</p><p>Donde alguien pueda no conocer la marca, escribe «Yimall» cerca del símbolo.</p>`,
+`${at(740,170,logo('v','purple','width:330px;margin:0 auto 40px')+'<div class="cap">Vertical. Versión principal</div>','width:400px')}
+${at(1260,170,logo('i','purple','height:250px;margin-bottom:26px')+'<div class="cap">Símbolo</div>','width:200px')}
+${at(1550,170,leaf('#1C0832','width:120px;margin:65px 0 91px')+'<div class="cap">Elemento distintivo</div>','width:240px')}
+${at(1260,580,logo('h','purple','width:460px;margin-bottom:32px')+'<div class="cap">Horizontal. Versión alternativa</div>','width:530px')}`);
+
+{const V=220,Vh=V*2059.14/1157.38,m=V*394/1430,H=460,Hh=H*940.89/2093.92,n=Hh*394/2053;
+const box=(x,y,w,h,k)=>`<div class="abs" style="left:${x-k}px;top:${y-k}px;width:${w+2*k}px;height:${h+2*k}px;border:2px dashed #6F56A0"></div><div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;outline:1px solid #C4B5E0"></div>`+[[x-k,y+h/2-k/2],[x+w,y+h/2-k/2],[x+w/2-k/2,y-k],[x+w/2-k/2,y+h]].map(([a,b])=>at(a,b,leaf('#C4B5E0',`width:${k}px`))).join('');
+sec('04','Área de<br>seguridad<br>y reducción',3,`<p>El margen mide <b>un módulo</b> por lado: el elemento distintivo, al tamaño que tiene en el símbolo.</p><p>Nada puede invadirlo: ni texto, ni imágenes, ni el borde de la pieza.</p><p>Los archivos vienen sin margen. Añádelo en la composición.</p>`,
+`${box(740,180,V,Vh,m)}${at(740,180,logo('v','purple',`width:${V}px`))}${box(740,750,H,Hh,n)}${at(740,750,logo('h','purple',`width:${H}px`))}
+${at(1370,190,`<b style="font-size:26px">Tamaños mínimos</b><table style="margin-top:14px"><tr><th>Versión</th><th>Digital</th><th>Impreso</th></tr><tr><td>Vertical</td><td>140 px de ancho</td><td>30 mm</td></tr><tr><td>Horizontal</td><td>180 px de ancho</td><td>40 mm</td></tr><tr><td>Símbolo</td><td>24 px de alto</td><td>15 mm</td></tr><tr><td>Elemento distintivo</td><td>16 px de ancho</td><td>Sin definir</td></tr></table>`,'width:460px;font-size:20px')}
+${at(1370,680,`<div style="display:flex;align-items:flex-end;gap:34px">${logo('i','purple','height:96px')}${logo('i','purple','height:48px')}${logo('i','purple','height:24px')}${logo('e','purple','width:16px')}</div><p style="margin-top:26px">Por debajo de 24 px, el símbolo se empasta. Usa el <b>elemento distintivo</b>, como en el ícono de una pestaña.</p>`,'width:430px')}`)}
+
+{const v=[0,389,519,912,1042,1430],h=[0,626,727,1121,1224,1537,1642,2053],c=[[973,455,456],[263,889,263],[725,1430,207],[1071,1477,165],[1132,1756,298],[548,1507,548],[726,427,198],[978,486,65],[638,848,120],[792,1001,120],[1150,1429,108]];
+sec('','Retícula',2,`<p>El símbolo se construye sobre <b>módulos y círculos</b>, que fijan sus proporciones y su alineación.</p><p>Así se mantiene igual en cualquier tamaño y soporte.</p><p>No lo redibujes: usa los archivos oficiales.</p>`,
+`<svg class="abs" viewBox="-200 -120 1830 2300" style="left:700px;top:40px;height:1000px"><path d="${BASE}${ARCH}${BLOCK}" fill="#C4B5E0"/><g fill="none" stroke="#1C0832" stroke-width="4">${v.map(x=>`<path d="M${x} -90V2143"/>`).join('')}${h.map(y=>`<path d="M-120 ${y}H1550"/>`).join('')}${c.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g></svg>
+${at(1570,330,`${leaf('#1C0832','width:150px;margin-bottom:26px')}<div class="cap">Módulo base</div><p style="margin-top:14px">Dos esquinas rectas y dos redondeadas.</p>`,'width:260px')}`,'Construcción')}
+
+{const grad=`<svg viewBox="0 0 1430 2053.3" style="height:240px;display:block"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#402D63"/><stop offset="1" stop-color="#1C0832"/></linearGradient></defs><path d="${BASE}${ARCH}${BLOCK}" fill="url(#lg)"/></svg>`;
+const t=(x,y,bg,html,c)=>`<div class="tile" style="left:${x}px;top:${y}px;width:330px;height:340px;background:${bg}">${html}</div>${at(x,y+352,c,'width:330px;font-size:19px;font-style:italic')}`;
+sec('05','Versiones<br>y fondos',2,`<p>Elige la versión que <b>contraste con el fondo</b>. No pongas el logo púrpura sobre púrpura.</p><p>Puede llevar un <b>degradado dentro de la gama púrpura</b>. En tamaños pequeños y a una tinta, usa color plano.</p><p>Sin sombras ni otros efectos.</p>`,
+t(720,130,'#F5F1EB;box-shadow:inset 0 0 0 2px #DDD4EC',logo('i','purple','height:240px'),'Morado profundo sobre blanco cálido')+t(1090,130,'#F5F1EB;box-shadow:inset 0 0 0 2px #DDD4EC',logo('i','light-purple','height:240px'),'Morado medio sobre blanco cálido')+t(1460,130,'#F5F1EB;box-shadow:inset 0 0 0 2px #DDD4EC',grad,'Degradado entre los dos púrpuras')
++t(720,590,'#1C0832',logo('i','warm-white','height:240px'),'Blanco cálido sobre morado profundo')+t(1090,590,'#402D63',logo('i','warm-white','height:240px'),'Blanco cálido sobre morado medio')+t(1460,590,'#fff;box-shadow:inset 0 0 0 2px #DDD4EC',symbol('#000','#000','#000','height:240px'),'Negro, solo para impresión a una tinta'))}
+
+{const c=(x,y,f,name,hex,rgb,cmyk,tc,b='')=>`${arch(230,1100-y-210,f,`left:${x}px;top:${y+210}px;${b}`)}${at(x,y,`<b>${name}</b><br><b style="font-size:26px">${hex}</b><br>RGB ${rgb}<br>${cmyk}`,`width:230px;height:190px;border-radius:40px;background:${f};color:${tc};text-align:center;padding:24px 0;font-size:17px;line-height:1.45;${b?'box-shadow:inset 0 0 0 2px #DDD4EC':''}`)}`;
+sec('06','Paleta<br>de color',2,`<p><b>Morado profundo.</b> Confianza, innovación y solidez. Es el color principal.</p><p><b>Morado medio.</b> Apoyo y transición. Da profundidad y jerarquía.</p><p><b>Blanco cálido.</b> Claridad y cercanía. Equilibra el púrpura.</p><p><b>Mango.</b> El acento. Señala una sola cosa.</p>`,
+c(720,420,'#F5F1EB','Blanco cálido','#F5F1EB','245, 241, 235','CMYK 4.83, 5.35,<br>8.76, 0','#1C0832','filter:drop-shadow(0 0 1px #6F56A0)')+c(1000,280,'#402D63','Morado medio','#402D63','64, 45, 99','CMYK 88.17, 92.84,<br>27.31, 19.28','#F5F1EB')+c(1280,140,'#1C0832','Morado profundo','#1C0832','28, 8, 50','CMYK 99.12, 100,<br>42.94, 61.62','#F5F1EB')+c(1560,560,'#FFB23E','Mango','#FFB23E','255, 178, 62','CMYK: por definir con<br>prueba de impresión','#1C0832'))}
+
+sec('','El acento<br>mango',2,`<p>Usa <b>un elemento en mango por pantalla</b>, casi siempre la acción principal.</p><p>Va como <b>relleno con texto morado profundo</b>. Nunca como texto o línea fina sobre fondo claro.</p><p>El logo oficial no lleva mango. Solo una ilustración o animación puede encender el bloque central.</p>`,
+`<div class="tile" style="left:720px;top:150px;width:520px;height:360px;background:#1C0832"><span class="btn accent" style="font-size:26px;padding:24px 40px">Cuéntanos tu proyecto</span></div>${at(720,522,'Sobre morado profundo, contraste 10.34:1','font-style:italic')}
+<div class="tile" style="left:1290px;top:150px;width:520px;height:360px;background:#F5F1EB;box-shadow:inset 0 0 0 2px #DDD4EC"><span class="btn accent" style="font-size:26px;padding:24px 40px">Cuéntanos tu proyecto</span></div>${at(1290,522,'Sobre blanco cálido, solo como relleno','font-style:italic')}
+<div class="tile" style="left:720px;top:610px;width:520px;height:300px;background:#402D63">${symbol('#F5F1EB','#F5F1EB','#FFB23E','height:210px')}</div>${at(720,922,'Permitido en ilustración y animación','font-style:italic')}
+<div class="tile" style="left:1290px;top:610px;width:520px;height:300px;background:#F5F1EB;box-shadow:inset 0 0 0 2px #DDD4EC"><b style="font-size:36px;color:#FFB23E">Texto en mango</b></div><div class="abs" style="left:1720px;top:634px">${cross}</div>${at(1290,922,'Incorrecto: contraste 1.60:1, no se lee','font-style:italic')}`);
+
+{const s=(x,y,c,n,h,u,b='')=>at(x,y,`<div style="height:150px;border-radius:24px;background:${c}"></div><b style="display:block;margin-top:16px">${n}</b>${h}<br><span style="font-size:19px">${u}</span>`,'width:240px');
+sec('','Colores<br>de interfaz',2,`<p>Estos siete colores son <b>solo para pantallas</b>: sitios, aplicaciones y formularios.</p><p>Nunca van en el logo ni sirven como acento de marca.</p><p>Acompaña siempre un color de estado con un <b>ícono o un texto</b>.</p>`,
+at(720,150,'<b style="font-size:26px">Tonos de púrpura</b>')+s(720,205,'#DDD4EC','Borde suave','#DDD4EC','Divisores y bordes decorativos')+s(1000,205,'#C4B5E0','Texto secundario','#C4B5E0','Sobre fondos púrpura')+s(1280,205,'#6F56A0','Borde de campo','#6F56A0','Formularios sobre fondo claro')
++at(720,585,'<b style="font-size:26px">Colores de estado</b>')+s(720,640,'#1B6B3A','Éxito','#1B6B3A','La acción se completó')+s(1000,640,'#8A4B00','Advertencia','#8A4B00','Hay algo que revisar')+s(1280,640,'#B3261E','Error','#B3261E','Algo falló y cómo resolverlo')+s(1560,640,'#1F5FA8','Información','#1F5FA8','Un dato útil, sin urgencia'))}
+
+sec('07','Tipografía',1,`<p><b>Montserrat</b> es la tipografía de textos, interfaces y piezas digitales: moderna, geométrica y muy legible.</p><p>Contrasta un titular <b>muy grande en 800</b> con texto sencillo en 400. Evita muchos tamaños intermedios.</p><p>Qurova solo fue el punto de partida del logotipo. No la uses para textos.</p>`,
+`${at(710,110,'Aa','font-weight:800;font-size:400px;line-height:1;letter-spacing:-.05em')}${at(1290,185,'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ<br>abcdefghijklmnñopqrstuvwxyz<br>0123456789 ¿? ¡! « »','width:540px;font-size:25px;line-height:1.7;white-space:nowrap')}
+${at(720,600,`<table><tr><th style="width:20%">Uso</th><th style="width:24%">Peso</th><th>Ejemplo</th></tr><tr><td>Titular</td><td>Extra Bold 800</td><td style="font-weight:800;font-size:40px;line-height:1.05;letter-spacing:-.02em">Contamos su historia</td></tr><tr><td>Subtítulo</td><td>Bold 700</td><td style="font-weight:700;font-size:28px">Software, contenido y marketing</td></tr><tr><td>Botones y firma</td><td>Semi Bold 600</td><td style="font-weight:600">Cuéntanos tu proyecto</td></tr><tr><td>Texto</td><td>Regular 400</td><td>Un solo lugar, muchos especialistas.</td></tr></table>`,'width:1080px')}`);
+
+{const f=(x,t,o,cap,m)=>`<div class="tile" style="left:${x}px;top:150px;width:330px;height:430px;background:#1C0832;overflow:hidden"><svg viewBox="0 0 1430 2053.3" style="width:150px;overflow:visible"><path d="${BASE}" fill="#F5F1EB" opacity="${o}" transform="translate(${-t} ${t})"/><path d="${ARCH}" fill="#F5F1EB" opacity="${o}" transform="translate(${t} ${-t})"/><path d="${BLOCK}" fill="${m}"/></svg></div>${at(x,594,cap,'width:330px;font-style:italic;font-size:19px')}`;
+sec('08','Movimiento<br>y video',2,`<p>El gesto de la marca es la <b>convergencia</b>: las tres piezas llegan en línea recta y encajan.</p><p>Sin rebotes, giros ni desenfoques.</p><p>Si la persona prefiere menos movimiento, muestra el símbolo completo desde el inicio.</p>`,
+f(720,620,.55,'0 ms. Las piezas entran','#FFB23E')+f(1090,230,1,'150 ms. Se acercan y frenan','#FFB23E')+f(1460,0,1,'900 ms. Encajan y se detienen','#F5F1EB')
++at(720,690,`<b style="font-size:26px">Tiempos</b><table style="margin-top:8px"><tr><td>Firma animada</td><td>900 ms</td></tr><tr><td>Cambio de pantalla o panel</td><td>240 ms</td></tr><tr><td>Botones y controles</td><td>120 ms</td></tr></table>`,'width:470px')
++at(1270,690,`<b style="font-size:26px">Subtítulos de video</b><div style="background:#C4B5E0;border-radius:20px;margin:18px 0 16px;padding:34px 0;text-align:center"><span style="display:inline-block;background:#1C0832;color:#F5F1EB;font-weight:700;font-size:30px;border-radius:8px;padding:10px 20px">Contamos tu <span style="color:#FFB23E">historia</span></span></div><p style="font-size:19px">Montserrat 700 sobre caja morado profundo. Una palabra clave puede ir en mango. Dentro del 80 % central del cuadro.</p>`,'width:520px'))}
+
+sec('09','Voz',1,`<p>Hablamos <b>de tú</b>, con verbos sencillos y entregas concretas.</p><p>Decimos qué hacemos y qué recibe la persona. Sin adornos ni promesas vagas.</p><p>La acción principal se llama siempre igual: <b>«Cuéntanos tu proyecto»</b>.</p>`,
+`${at(720,140,LINES.join('<br>'),'font-weight:800;font-size:78px;line-height:1.04;letter-spacing:-.03em;width:1140px')}
+${at(720,470,`<div class="abs" style="left:0;top:0">${check}</div><div style="margin-top:90px"><p>Construimos tu aplicación y te la entregamos funcionando.</p><p style="margin-top:20px">Grabamos, editamos y publicamos tus videos.</p><p style="margin-top:20px">Cuéntanos qué necesitas y te respondemos con un plan.</p></div>`,'width:480px;font-size:24px')}
+${at(1290,470,`<div class="abs" style="left:0;top:0">${cross}</div><div style="margin-top:90px"><p>Soluciones integrales para tu transformación digital.</p><p style="margin-top:20px">Estrategias 360 de contenido.</p><p style="margin-top:20px">Haz parte de nuestro ecosistema.</p></div>`,'width:480px;font-size:24px')}`);
+
+{const V='width:120px',c=(x,y,h)=>at(x,y,h,'width:220px;height:250px;display:grid;place-items:center');
+sec('10','Usos<br>correctos e<br>incorrectos',3,`<p>El logo se reconoce porque <b>no cambia</b>. Úsalo como está en los archivos oficiales.</p>`,
+`<div class="abs" style="left:720px;top:130px">${check}</div>${at(720,220,'Mantén las proporciones originales.<br>Usa los colores oficiales.<br>Respeta el área de seguridad.<br>Elige fondos con buen contraste.','width:480px;line-height:1.65')}
+<div class="abs" style="left:1280px;top:130px">${cross}</div>${at(1280,220,'No lo deformes ni lo estires.<br>No cambies sus colores ni le pongas mango.<br>No le apliques sombras ni efectos.<br>No lo uses sobre fondos sin contraste.<br>No escribas «mall» con otra tipografía.','width:560px;line-height:1.65')}
+${c(710,455,logo('v','purple',V))}${c(950,455,logo('v','light-purple',V))}${at(710,730,`<div class="tile" style="width:220px;height:250px;background:#1C0832">${logo('v','warm-white','width:100px')}</div>`)}${at(950,730,`<div class="tile" style="width:220px;height:250px;background:#402D63">${logo('v','warm-white','width:100px')}</div>`)}
+${c(1270,455,logo('v','purple','width:120px;transform:scale(1.55,.75)'))}${c(1490,455,symbol('#C4161C','#C4161C','#C4161C','height:190px'))}${c(1680,455,symbol('#1C0832','#1C0832','#FFB23E','height:190px'))}
+${c(1260,730,logo('v','light-purple',V+';filter:drop-shadow(12px 12px 5px rgba(0,0,0,.6))'))}${at(1490,730,`<div class="tile" style="width:200px;height:250px;background:#1C0832">${symbol('#2A1545','#2A1545','#2A1545','height:170px')}</div>`)}${c(1690,730,`<div style="text-align:center">${symbol('#1C0832','#1C0832','#1C0832','width:112px;margin:auto')}<b style="font-size:40px;line-height:1.1">MALL</b></div>`)}`)}
+
+// Applications
+TOC.push(['11','Aplicaciones',P.length+1]);
+page(`${arch(760,1000,'#402D63','left:1060px;top:230px')}<div class="num" style="font-size:330px;top:250px">11</div>${at(164,560,'Aplicaciones','font-weight:500;font-size:64px;text-transform:uppercase;line-height:1.1')}${at(164,660,'La marca en servicios, pantallas, campañas y papelería. Las piezas son de muestra: nombres, teléfonos y textos se reemplazan por los reales.','width:620px;color:#C4B5E0;font-size:24px')}`,'dark');
+[['website','Sitio web. El símbolo es una ventana al trabajo real.'],['home-phone-2','Sitio web en teléfono. Un solo elemento en mango.'],['home-phone','Cuenta Yimall. El inicio de sesión lleva siempre la marca de la empresa.'],['separator','Pantalla de carga. El bloque central se enciende durante la animación.'],['social-video','Video vertical. Apertura, subtítulo y cierre.'],['campaign-poster','Campaña. Una pieza del símbolo, una promesa.'],['business-card','Tarjetas de presentación.'],['legal-stationery','Papelería legal.'],['envelope','Sobre y sello.'],['app-icon','Ícono de aplicación.']].forEach(([f,t])=>page(`<img src="../../mockups/${f}.jpg" alt=""><p${f==="home-phone-2"?" style=\"top:56px;bottom:auto\"":""}>${t}</p>`,'full'));
+page(`${at(1130,150,symbol('#402D63','#402D63','#402D63','height:1100px'))}${at(158,150,logo('h','warm-white','width:360px'))}${at(158,480,'Cuéntanos<br>tu proyecto','font-weight:800;font-size:128px;line-height:1;letter-spacing:-.03em')}${at(164,820,'yimall.co<br>hola@yimall.co','font-weight:600;font-size:34px;line-height:1.5')}`,'dark nofolio');
+
+const last=P.length;
+P[1]=`<section class="p lines"><h2 class="tt" style="top:150px">Contenido</h2><div class="pill" style="top:222px">${arrow}</div>${arch(400,760,'grad','left:0px;top:560px')}
+<div class="abs" style="left:720px;top:142px;width:1060px;columns:1">${TOC.map(([n,t,p])=>`<div style="display:grid;grid-template-columns:110px 1fr auto;align-items:baseline;border-bottom:2px solid #DDD4EC;padding:11px 0"><b style="font-weight:800;font-size:34px">${n}</b><span style="font-size:28px;font-weight:500">${t}</span><span style="font-size:22px">${p}</span></div>`).join('')}</div><span class="folio">2</span></section>`;
+document.body.innerHTML=P.join('');
+</script></body></html>

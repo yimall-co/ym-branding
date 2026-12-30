@@ -7,10 +7,10 @@ Yimall is a technology suite of digital services and products. It offers custom 
 | I need to... | Go to |
 | --- | --- |
 | Apply the brand in a product, website, or AI-generated interface | [`DESIGN.md`](DESIGN.md) |
-| Check an official brand rule | [Brand manual (PDF, in Spanish)](manual/yimall-essential-brand-manual.pdf) |
+| Share the brand rules with a client or supplier | [Brand manual (PDF, in Spanish)](manual/yimall-essential-brand-manual.pdf) |
 | Download a logo | [`primary-logo/`](primary-logo/), [`logo-versions/`](logo-versions/), or [`isotype/`](isotype/) |
 
-The brand manual is binding, except where a [brand decision](DESIGN.md#brand-decisions) recorded in `DESIGN.md` replaces it. `DESIGN.md` also lists the pending work.
+`DESIGN.md` is the main reference, and the brand manual follows it. If they differ, `DESIGN.md` wins. It also lists the pending work.
 
 Official domain: `yimall.co`. Official email: `hola@yimall.co`
 
@@ -19,13 +19,13 @@ Official domain: `yimall.co`. Official email: `hola@yimall.co`
 | Path | Description |
 | --- | --- |
 | [`DESIGN.md`](DESIGN.md) | Design system: tokens and usage rules for people and AI agents |
-| [`manual/`](manual/) | Essential brand manual |
+| [`manual/`](manual/) | Essential brand manual, second edition, and its editable [source](manual/source/) |
 | [`primary-logo/`](primary-logo/) | Primary (vertical) logo |
 | [`logo-versions/`](logo-versions/) | Horizontal logo version |
 | [`isotype/`](isotype/) | Symbol (`isotype-*`) and distinctive element (`element-*`) |
 | [`colors/`](colors/) | Color palette with HEX, RGB, and CMYK values |
 | [`typography/`](typography/) | Montserrat font family |
-| [`mockups/`](mockups/) | Brand application mockups |
+| [`mockups/`](mockups/) | Brand application mockups. The ones in `marketplace/` are only for that product, and must not be published until it has its own name |
 
 ## Brand at a glance
 

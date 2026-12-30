@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es"><meta charset="utf-8"><title>Yimall mockups</title>
+<!-- Rendered mockups, 3000 x 2000. Open with #website, #social-video or #campaign-poster and take a screenshot. -->
+<link rel="stylesheet" href="kit.css"><script src="kit.js"></script>
+<style>body{width:3000px;height:2000px;overflow:hidden}.scene{position:relative;width:3000px;height:2000px;overflow:hidden}
+.frame{position:relative;width:1080px;height:1920px;overflow:hidden;flex:none}
+.cap{position:absolute;left:60px;right:60px;bottom:420px;text-align:center}
+.cap span{display:inline-block;background:var(--deep);color:var(--warm);border-radius:8px;font-weight:700;font-size:66px;line-height:1.2;padding:22px 34px;white-space:nowrap}
+.poster{position:absolute;width:900px;height:1350px;overflow:hidden;box-shadow:0 4px 6px rgba(28,8,50,.25),24px 40px 70px rgba(28,8,50,.32)}
+.poster h1{font-weight:800;letter-spacing:-.03em;line-height:1}</style>
+<body><script>
+const phone=(html,x,y,w)=>`<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;border-radius:${w*.13}px;background:#0b0712;padding:${w*.022}px;box-shadow:0 0 0 3px #8d8798,30px 60px 110px rgba(10,0,25,.45)"><div style="border-radius:${w*.11}px;overflow:hidden;height:${w*.956*1920/1080}px"><div style="zoom:${w*.956/1080}">${html}</div></div></div>`;
+const S={
+website:`<div class="scene" style="background:linear-gradient(#EFEAE3 0 1560px,#DAD3CC 1560px)">${arch(900,1500,'grad','left:120px;top:380px;clip-path:inset(0 0 320px 0)')}
+<div style="position:absolute;left:520px;top:215px;width:2016px;height:1290px;background:#0b0712;border-radius:44px 44px 0 0;padding:36px 36px 0"><div style="width:1944px;height:1215px;overflow:hidden;border-radius:14px"><div style="zoom:1.35">${landing()}</div></div></div>
+<div style="position:absolute;left:300px;top:1505px;width:2456px;height:62px;border-radius:6px 6px 60px 60px;background:linear-gradient(#e6e3ea,#a7a2af 70%,#6d6877);box-shadow:0 70px 90px rgba(28,8,50,.38)"><div style="margin:auto;width:360px;height:20px;border-radius:0 0 20px 20px;background:#a19ca9"></div></div></div>`,
+'social-video':`<div class="scene" style="background:#402D63">
+<svg viewBox="0 0 100 100" style="position:absolute;left:1500px;top:300px;width:1900px"><path d="${LEAF}" fill="#1C0832" opacity=".55"/></svg>
+${phone(`<div class="frame" style="background:#1C0832"><div style="position:absolute;left:290px;top:560px;width:500px"><svg viewBox="0 0 1430 2053.3" style="overflow:visible"><path d="${BASE}" fill="#F5F1EB" transform="translate(-300 420)"/><path d="${ARCH}" fill="#F5F1EB" transform="translate(300 -420)"/><path d="${BLOCK}" fill="#FFB23E"/></svg></div></div>`,270,330,720)}
+${phone(`<div class="frame" style="background:#6F56A0"><svg viewBox="0 0 100 100" style="position:absolute;left:-190px;top:120px;width:1460px"><path d="${LEAF}" fill="#F5F1EB"/></svg><div style="position:absolute;left:190px;top:430px;width:880px;font-weight:800;font-size:110px;line-height:1;letter-spacing:-.03em">Un solo lugar, muchos especialistas</div><div class="cap"><span>Contamos tu <b style="color:#FFB23E">historia</b></span></div></div>`,1140,230,720)}
+${phone(`<div class="frame" style="background:#F5F1EB;display:grid;place-items:center;align-content:center;gap:90px">${logo('v','purple','width:430px')}<b style="font-size:76px">yimall.co</b></div>`,2010,330,720)}</div>`,
+'campaign-poster':`<div class="scene" style="background:linear-gradient(105deg,#E4DFD9,#F3EFE9 45%,#D9D3CD)">
+<div class="poster" style="left:480px;top:290px;background:#1C0832;color:#F5F1EB">${symbol('#402D63','#402D63','#FFB23E','position:absolute;width:980px;left:210px;top:-330px')}<h1 style="position:absolute;left:70px;bottom:210px;font-size:104px">Construimos<br>tu producto.</h1><b style="position:absolute;left:70px;bottom:80px;font-size:40px">yimall.co</b>${logo('i','warm-white','position:absolute;right:70px;bottom:76px;height:120px')}</div>
+<div class="poster" style="left:1620px;top:290px;background:#F5F1EB">${symbol('#1C0832','#DDD4EC','#DDD4EC','position:absolute;width:980px;left:-250px;top:-250px')}<h1 style="position:absolute;left:70px;bottom:210px;font-size:104px">Te ayudamos<br>a venderlo.</h1><b style="position:absolute;left:70px;bottom:80px;font-size:40px">yimall.co</b>${logo('i','purple','position:absolute;right:70px;bottom:76px;height:120px')}</div></div>`};
+document.body.innerHTML=S[location.hash.slice(1)]||S.website;
+</script></body></html>
