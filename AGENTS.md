@@ -81,6 +81,5 @@ Los de producción están en [`DESIGN.md`](DESIGN.md#pending-work). Estos depend
 
 - Consultar la disponibilidad del nombre en la SIC, con un abogado que confirme las clases.
 - Reunir de tres a cinco trabajos reales para el portafolio.
-- Aprobar o ajustar las reglas *Proposed*. Entre ellas, que el degradado claro del logo termine en `#C4B5E0`, un color aprobado solo para interfaces.
 - Dar nombre al marketplace cuando empiece su desarrollo.
 - Definir la licencia de los recursos de marca.

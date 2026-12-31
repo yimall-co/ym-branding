@@ -28,7 +28,7 @@ typography:
     fontFamily: Montserrat
     fontSize: 96px
     fontWeight: 800
-    lineHeight: 0.95
+    lineHeight: 1
     letterSpacing: -0.03em
   display:
     fontFamily: Montserrat
@@ -95,6 +95,7 @@ spacing:
   lg: 24px
   xl: 40px
   xxl: 64px
+  section-md: 96px
   section: 128px
 motion:
   feedback:
@@ -103,6 +104,10 @@ motion:
     timingFunction: ease-out
   transition:
     duration: 240ms
+    delay: 0ms
+    timingFunction: cubic-bezier(0.22, 1, 0.36, 1)
+  expand:
+    duration: 400ms
     delay: 0ms
     timingFunction: cubic-bezier(0.22, 1, 0.36, 1)
   converge:
@@ -123,13 +128,13 @@ components:
     textColor: "{colors.on-primary}"
     typography: "{typography.display}"
     padding: "{spacing.xxl}"
-  button-primary:
+  button-solid:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
     typography: "{typography.label-md}"
     rounded: "{rounded.full}"
     padding: "{spacing.md}"
-  button-primary-hover:
+  button-solid-hover:
     backgroundColor: "{colors.secondary}"
     textColor: "{colors.on-secondary}"
   button-accent:
@@ -141,6 +146,17 @@ components:
   button-on-dark:
     backgroundColor: "{colors.neutral}"
     textColor: "{colors.primary}"
+    typography: "{typography.label-md}"
+    rounded: "{rounded.full}"
+    padding: "{spacing.md}"
+  button-soft:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.on-surface}"
+    typography: "{typography.label-md}"
+    rounded: "{rounded.full}"
+    padding: "{spacing.md}"
+  button-quiet:
+    textColor: "{colors.on-surface}"
     typography: "{typography.label-md}"
     rounded: "{rounded.full}"
     padding: "{spacing.md}"
@@ -196,7 +212,7 @@ components:
     typography: "{typography.body-md}"
     rounded: "{rounded.sm}"
     padding: "{spacing.sm}"
-    height: 44px
+    height: 48px
   link:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.secondary}"
@@ -205,6 +221,7 @@ components:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.on-surface}"
     typography: "{typography.lead}"
+    rounded: "{rounded.lg}"
     padding: "{spacing.xl}"
   case-study:
     backgroundColor: "{colors.surface}"
@@ -233,7 +250,7 @@ Where each rule comes from:
 - **Decision**: made by the brand owner, with its date. Binding, and listed under [Brand Decisions](#brand-decisions).
 - **Manual**: taken from the first edition of the brand manual (2026) or the [color sheet](colors/yimall-colors.png). Binding.
 - **Observed**: seen in the manual's layouts or the [mockups](mockups/), but not written as a rule.
-- **Proposed**: added here so the system can be used in interfaces. Open to change.
+- **Proposed**: added here so the system can be used in interfaces. Open to change. On 2026-12-31 the brand owner reviewed every proposed rule, so none is open today.
 
 If rules conflict, a Decision wins over the Manual, and the Manual wins over everything else. Between two Decisions, the newer one wins.
 
@@ -308,12 +325,13 @@ The marketplace copy applies only to the marketplace.
 | One-color printing | `negative/*-black`, `negative/*-white` |
 
 - **Small sizes (Decision, 2026-12-30):** use the symbol from 24px tall, including navigation bars and app icons. Below that, use the distinctive element, as in a 16px favicon. This replaces the manual's 64px minimum.
+- **Website navigation (Decision, 2026-12-31):** the website uses the distinctive element at 36px as its mark in the navigation. The full logo appears in the intro and the footer. This is an exception to the rule above, for the website only.
 - **Gradient (Decision):** the logo may use a gradient within the purple range. This replaces the manual's ban on effects for gradients only. Shadows and other effects are still forbidden.
-- **Gradient details (Proposed):** both gradients run diagonally, from the top left to the bottom right of the whole mark. Use solid colors for small sizes and one-color printing.
+- **Gradient details (Decision, 2026-12-31):** both gradients run diagonally, from the top left to the bottom right of the whole mark. Use solid colors for small sizes and one-color printing.
   - On light backgrounds, `*-purple-gradient` goes from medium purple to deep purple.
   - On purple backgrounds, `*-warm-white-gradient` goes from warm white to `#C4B5E0`. Its lowest contrast is 6.22:1, on medium purple. This is the only use of an interface tint in the logo.
 - **Files have no margin:** every SVG and PNG is cropped to the artwork, so the size set in CSS is the size of the logo. Add the clear space in the layout.
-- **First contact (Proposed):** the symbol alone is not easily read as "Yi". Wherever someone may not know the brand, write "Yimall" as text near the logo, and always set the accessible name to "Yimall". On account screens, the page title and the address already do this.
+- **First contact (Decision, 2026-12-31):** the symbol alone is not easily read as "Yi". Wherever someone may not know the brand, write "Yimall" as text near the logo, and always set the accessible name to "Yimall". On account screens, the page title and the address already do this. On the website, the headline or the lead text of the hero does it.
 
 Prefer SVG. All color versions of a logo share the same geometry. PNG files measure 2160px on their longest side.
 
@@ -333,7 +351,7 @@ Prefer SVG. All color versions of a logo share the same geometry. PNG files meas
 
 Black and white are for the one-color logo files.
 
-**Proposed.** The `surface` and `on-*` tokens assign the palette to interface roles. `surface-raised` is white, as on the cards in the [marketplace mockups](mockups/marketplace/).
+**Decision (2026-12-31).** Warm white and deep purple cover most of the layout, with medium purple in support. The `surface` and `on-*` tokens assign the palette to interface roles. `surface-raised` is white, as on the cards in the [marketplace mockups](mockups/marketplace/).
 
 Contrast ratios, calculated with the WCAG formula:
 
@@ -362,9 +380,28 @@ Contrast ratios, calculated with the WCAG formula:
 | Mango on warm white | 1.60:1 | Fill only, never text or thin lines |
 | Mango on white | 1.80:1 | Fill only, never text or thin lines |
 
-- **Use it sparingly:** one accent element per screen, usually the main action.
+- **Use it sparingly (Decision, 2026-12-31):** one accent element visible at a time, usually the main action. While the mango button of the hero is in view, the one in the navigation is warm white; it turns mango when the hero button leaves the screen.
 - **Use it as a fill** with deep purple text. Never write in mango on a light background.
 - **Keep the logo intact:** the official logo stays in its approved colors. Only illustrations and animation may light up the center block of the symbol in mango.
+
+**Decision (2026-12-31).** The gradient mesh uses only the purple family and adds depth without adding colors to the brand:
+
+| Version | Colors | Text on it |
+| --- | --- | --- |
+| **Dark**, the main one | `#1C0832`, `#402D63`, and `#6F56A0` | Warm white: 5.31:1 at the lightest point |
+| **Light** | `#F5F1EB`, `#FFFFFF`, and `#DDD4EC` | Deep purple: 13.01:1 at the darkest point |
+
+- **Amount:** only one leading mesh surface visible per screen.
+- **Secondary text:** do not use `#C4B5E0` on the dark version, because it drops to 3.14:1 on the light areas. Use warm white at a smaller size or lighter weight.
+- **Tints:** this extends the use of `#6F56A0` and `#DDD4EC`, approved above for borders, to the mesh.
+
+**Decision (2026-12-31).** Cells and cursor light:
+
+| Element | Color |
+| --- | --- |
+| Leading cell | Dark mesh or deep purple |
+| Other cells | White with the soft shadow, or medium purple |
+| Light that follows the cursor | `#C4B5E0` on purple and `#DDD4EC` on light surfaces. Never mango. Text keeps 4.5:1 with the light behind it |
 
 **Decision (2026-12-30).** Status colors, for interfaces only. Never use them in the logo or as brand accents:
 
@@ -390,12 +427,13 @@ The orange stars, red hearts, and indigo prices in the marketplace mockups are n
 - Captions and some supporting text are italic.
 - The name "YIMALL" appears in a very heavy weight when used as a title.
 
-**Proposed.** The manual sets no sizes, so the type scale above is a starting point for interfaces. Use 400 or heavier for small text, and `system-ui, sans-serif` as the fallback.
+**Decision (2026-12-31).** The manual sets no sizes, so interfaces use the type scale above. Use 400 or heavier for small text, and `system-ui, sans-serif` as the fallback.
 
-**Proposed, for the website:**
+**Decision (2026-12-31), for the website:**
 
 - Montserrat is a common typeface, so scale and weight must do the work. Pair one very large 800 headline with plain 400 text, and avoid many middle sizes.
 - `display-xl` is for the hero only: `clamp(44px, 8vw, 96px)`. Scale `display` with `clamp(36px, 5vw, 56px)`.
+- `display-xl` has a line height of 1, so descenders do not touch lowercase accents. Break lines so that an accented capital never falls under a descender.
 - Write headings in sentence case. Uppercase belongs to the manual's print layouts and to short outlined tags.
 - `code-md` is only for code, keys, and one-time codes.
 - Serve the variable font from Yimall's own domain as WOFF2, limited to Latin characters, with `font-display: swap`. The files are in [`typography/montserrat/web/`](typography/montserrat/web/), and the [web package](web/) explains how to load them.
@@ -404,7 +442,7 @@ The orange stars, red hearts, and indigo prices in the marketplace mockups are n
 
 **Observed.** Wide margins, left-aligned text in narrow columns, and one main idea per layout. Large shapes often run off the edge.
 
-**Proposed.** Use the `spacing` tokens, based on multiples of 4px. Keep body text under about 70 characters per line. The manual defines no columns or breakpoints, so use these:
+**Decision (2026-12-31).** Use the `spacing` tokens, based on multiples of 4px. Keep body text under about 70 characters per line. The manual defines no columns or breakpoints, so use these:
 
 | Viewport | Columns | Side margin | Gutter |
 | --- | --- | --- | --- |
@@ -412,13 +450,15 @@ The orange stars, red hearts, and indigo prices in the marketplace mockups are n
 | 640px to 1023px | 8 | 40px | 24px |
 | 1024px and wider | 12, up to 1280px of content | 64px | 24px |
 
-Separate page sections with `section` on wide screens and `xxl` on small ones. Align text to the left.
+Separate page sections with `xxl` on phones, `section-md` on tablets, and `section` on wide screens. Align text to the left.
 
 ### Website: landing page and portfolio
 
 **Decision (2026-12-30).** The website is the starting point for sales and also works as a portfolio.
 
-**Decision (2026-12-30).** The signature idea is **the symbol as a window**, followed by services, selected work, products, and contact. In the hero, the three pieces of the symbol are very large and each one frames real work: a product screen, a video, a campaign. Everything else on the page stays quiet.
+**Decision (2026-12-31).** The signature idea is **the symbol as a window**, followed by services, selected work, products, and contact. In the hero, the three pieces of the symbol are very large and each one frames real work: a product screen, a video, a campaign.
+
+**The rest of the page is dynamic and interactive, and the hero remains its most intense moment.** Each section has a single leading moment that helps people understand or explore its content. Long texts, the contact form, and legal pages stay quiet.
 
 ```text
 Wide                                      Narrow
@@ -434,26 +474,69 @@ Wide                                      Narrow
 +--------------------------------------+  +------------------+
 ```
 
-**Proposed.** What each section must do:
+**Decision (2026-12-31).** What each section must do:
 
 | Order | Section | What it must do |
 | --- | --- | --- |
 | 1 | Hero | Say what Yimall does for a client, and offer one main action |
-| 2 | Services | Present the three lines, each with its piece of the symbol, what is delivered, and a link to related work |
-| 3 | Selected work | Show three to five case studies, large, one per row |
-| 4 | Products | Show the Yimall products with their own icon and color, and the line "de Yimall" |
-| 5 | Contact | A short form with the same action name as the hero |
+| 2 | Services | Present the three lines in a [Bento Grid](#bento-grid), each with its piece of the symbol, what is delivered, and a demonstration |
+| 3 | Selected work | Show up to five case studies, starting with the first one published, large, one per row |
+| 4 | Products | Show the Yimall products in a [Bento Grid](#bento-grid), with their own icon and color, and the line "de Yimall" |
+| 5 | Contact | A form with one question per step and the same action name as the hero |
 
+- **Empty sections:** selected work and products stay hidden, along with their links, until they have real content.
 - **Case study page:** the problem, what Yimall did, the result, and the services involved. Lead with images or video at full width. Give each case one color taken from the work, used only on that page.
 - **Real content only:** publish no invented clients, figures, or testimonials. If there is no client work to show yet, use Yimall's own products and label them as such.
-- **Main action:** "Cuéntanos tu proyecto", with the same words in the navigation, hero, form, and confirmation.
+- **Main action:** "Cuéntanos tu proyecto", with the same words in the navigation, hero, form, and confirmation. In English, "Tell us about your project".
 - **Loading:** show the hero text and still images first, then load video. Hero video is muted, has no essential information, and can be paused.
+
+### Bento Grid
+
+**Decision (2026-12-31).** Services and products are presented in a **Bento Grid**: cells of different sizes that fit into one grid, like the pieces of the symbol. The size of each cell shows its importance.
+
+| Topic | Rule |
+| --- | --- |
+| Size | Three to six cells per grid, on the 12, 8, or 4 columns defined above |
+| Leading cell | Only one per grid, covering about half of its area. In services, it is software |
+| Shape | `rounded.lg` corners. The leading cell takes the shape of the distinctive element: only the top-left and bottom-right corners are rounded, at 64px (40px on phones) |
+| Material | The leading cell may use mesh, video, or glass. The others are flat, unless they show an image or a video |
+| Content | One idea per cell: a title, one line, and a demonstration. No filler cells |
+| Phones | One column, with the leading cell first and no horizontal carousels |
+
+**Decision (2026-12-31).** Interaction:
+
+- **One action per cell:** it opens or it leads to another page, never both. Service cells lead to the page of their service.
+- **Opening:** the cell grows inside the grid with `expand`. It closes with a visible button or with Escape.
+- **Nothing essential is hidden:** what is delivered can be read without opening the cell or hovering over it.
+- **Keyboard:** every interactive cell works with the keyboard and shows its focus.
+
+With one or two products, use large tiles instead; the Bento Grid starts at three.
+
+Selected work stays outside the Bento Grid: large, one case per row.
 
 ## Elevation & Depth
 
 **Observed.** Depth comes mainly from contrasting areas of color and from gradients between medium purple, deep purple, and near-black. Cards and color swatches have soft, diffuse shadows.
 
-**Proposed.** Start with flat color. Use one soft shadow level, `0 4px 16px rgba(28, 8, 50, 0.12)`, for cards and floating layers. Keep gradients inside the purple family.
+**Decision (2026-12-31).** Depth is built with four materials: **flat color, mesh, grain, and glass**. Flat color is the base and carries reading. The other three are used where they help separate layers or highlight the leading moment of a section.
+
+| Material | Where to use it | Limit |
+| --- | --- | --- |
+| **Flat color** | Long texts, forms, legal pages, and most cells | The default |
+| **Mesh** | Hero, contact, and the leading moment of a section | Purple family only; see [Colors](#colors) |
+| **Grain** | Over mesh and large purple surfaces | Static, at up to 10% opacity. Never over text, the logo, photos, or video |
+| **Glass** | Navigation, panels, and featured cells with mesh, an image, or video behind them | Cells never use it over flat color. The navigation and panels may, because content passes behind them. Never over other glass |
+| **Liquid glass** | Refraction at the edge of the glass, only in the navigation and the leading cell | Optional enhancement: the design must look complete without it |
+
+**Decision (2026-12-31).** Glass rules:
+
+- **Amount:** up to three glass surfaces visible at once on wide screens, and two on phones.
+- **Blur:** up to 20px, never animated.
+- **Navigation:** it turns opaque while it crosses a glass cell, so glass is never stacked on glass.
+- **Contrast:** 4.5:1 or higher for text, measured over the least favorable background.
+- **Opaque version:** required when the person asks for less transparency or more contrast, or when the browser does not support the effect.
+
+**Decision (2026-12-31).** Use one soft shadow level, `0 4px 16px rgba(28, 8, 50, 0.12)`, for cards and floating layers. Glass adds a light 1px border and an inner highlight at the top, which give it volume without more shadows.
 
 **Manual.** Shadows and effects are never applied to the logo. The only exception is the gradient described under [Logo](#logo).
 
@@ -467,25 +550,29 @@ Three shapes carry the identity:
 - **Arch (Observed):** a long band with a semicircular end and a thin rounded slot down the middle. Use it large and cropped, in any direction.
 - **Pill (Observed):** used for buttons, outlined tags, and the arrow marker beside section titles.
 
-**Proposed.** The `rounded` tokens cover interface corners: `full` for buttons and tags, `lg` for banners, `md` for cards, `sm` for chips.
+**Decision (2026-12-31).** The `rounded` tokens cover interface corners: `full` for buttons and tags, `lg` for banners and Bento Grid cells, `md` for cards, `sm` for chips and inputs.
 
 ## Motion & Micro-interaction
 
-**Decision (2026-12-30).** The manual defines no motion, so Yimall sets its own. The principle is **convergence**: separate pieces travel in straight lines, arrive, and lock into place. They do not bounce, spin, or blur.
+**Decision (2026-12-31).** The manual defines no motion, so Yimall sets its own. The principle is **convergence**: separate pieces travel in straight lines, arrive, and lock into place. They do not bounce, spin, or blur. **The interface also responds to the person: it follows the cursor, the finger, or the scroll, and settles without bouncing.**
 
-**Proposed.** Durations and details:
+**Decision (2026-12-31).** Durations and details:
 
 | Token | Use |
 | --- | --- |
 | `feedback` | Hover, press, and focus |
-| `transition` | Menus, dialogs, and expanding content |
+| `transition` | Menus, dialogs, and small expanding content |
+| `expand` | Grid cells that open |
 | `converge` | The symbol coming together |
 
-- **Hero:** the three pieces converge once, on load. Do not repeat it on scroll, and do not add entrance animations to every section.
+- **Hero:** the three pieces converge once, on load. Do not repeat it on scroll.
+- **Scroll entrances:** only for the leading moment of each section, once, with pieces that arrive and lock into place. Text never waits for the animation.
+- **Cursor:** a soft light follows the cursor inside a cell, or the cell's content shifts by up to 8px. No 3D tilt. On touch screens, the cell responds when touched.
 - **Logo in video:** pieces converge in 900ms, the wordmark appears, and the logo holds for at least one second. Use the solid logo in its final frame.
 - **Titles and captions in video:** Montserrat 700, warm white on a deep purple box with `rounded.sm`, inside the central 80% of the frame. One key word may be in mango.
-- Animate only position and opacity in interfaces.
-- With `prefers-reduced-motion`, show the final state directly and do not play video automatically.
+- **What to animate:** position, opacity, scale between 0.97 and 1.03, and clipping (`clip-path`) to expand content. Never animate blur.
+- **Continuous motion:** only the gradient mesh background. It moves slowly, can be paused, and stops when off screen.
+- **Reduced motion:** with `prefers-reduced-motion`, show the final state directly, do not play video automatically, and turn off cursor tracking and mesh motion.
 
 ## Voice & Content Strategy
 
@@ -508,30 +595,33 @@ Three shapes carry the identity:
 
 **Decision.** The official domain is `yimall.co`, and the official email is `hola@yimall.co`.
 
-**Proposed.** Write "Yimall" in running text. The manual uses "YIMALL", which also works in titles.
+**Decision (2026-12-31).** Write "Yimall" in running text. The manual uses "YIMALL", which also works in titles.
 
 ## Components
 
-The tokens above are normative for this file. All component values are **Proposed**, based on the mockups where noted.
+The tokens above are normative for this file. **Decision (2026-12-31).** The component rules below are approved. They are based on the mockups where noted.
 
-- **Primary button:** deep purple pill with warm white text. The mockups use pills in banners. Hover changes to medium purple.
 - **Accent button:** mango pill with deep purple text, for the single most important action on a screen.
+- **Solid button:** deep purple pill with warm white text, to move forward in a flow. Hover changes to medium purple.
 - **Button on dark:** warm white pill with deep purple text, for purple backgrounds.
+- **Soft button:** secondary action. A soft pill with its icon inside the distinctive-element shape: translucent warm white on purple, and warm white on white surfaces.
+- **Quiet button:** text with an icon and no background, for actions such as going back.
+- **Touch size:** buttons and inputs are 48px tall. Any other action outside a paragraph is at least 44px tall.
 - **Banner:** medium purple panel with a short title and one action, as in the marketplace mockups.
 - **Card:** white, rounded, with an optional soft shadow.
 - **Chip:** white by default and deep purple when selected, as in the category filters.
 - **Outlined tag:** pill with a 1px deep purple border and a short label, such as "SOBRE NOSOTROS".
 - **Status message:** status color for the text and icon on a light surface.
-- **Hero:** deep purple area with a large cropped symbol in medium purple as decoration, and warm white text.
+- **Hero:** the three pieces of the symbol frame real work over a dark mesh with grain, with warm white text.
 - **Input:** white with a 1px `outline` border and a visible label above. On error, use a 2px `error` border and a message that says how to fix it.
-- **Link:** medium purple and underlined in running text.
-- **Service panel:** no card. A piece of the symbol, a title, and a short list of what is delivered, on the page background.
-- **Case study:** one large image or video with its title and one line below it. No shadow and no box.
-- **Product tile:** product icon, name, one-line description, and "de Yimall". The accent color stays in the icon.
+- **Link:** medium purple, underlined only inside a paragraph.
+- **Service panel (Decision, 2026-12-31):** a Bento Grid cell with a piece of the symbol, a title, a short list of what is delivered, and a demonstration.
+- **Case study (Decision, 2026-12-31):** one large image or video with its title and one line below it. No shadow and no box.
+- **Product tile (Decision, 2026-12-31):** a Bento Grid cell with the product icon, name, one-line description, and "de Yimall". The accent color stays in the icon.
 - **Account screens:** Yimall horizontal logo on warm white, then a single white card. No product colors. If the request comes from a product, name it in text.
 - **App icon:** warm white symbol on a gradient from medium to deep purple. The icons, favicon, and social sharing image are in the [web package](web/).
-- **Icons:** thin line icons with rounded ends. No official icon set exists.
-- **Focus (Proposed):** a 2px outline with a 2px offset, deep purple on light backgrounds and warm white on purple.
+- **Icons:** Lucide, with a 2px line and rounded ends. Icons never replace the pieces of the symbol.
+- **Focus:** a 2px outline with a 2px offset, deep purple on light backgrounds and warm white on purple. Over glass, images, or video, use a double outline, one light and one dark.
 
 ## Do's and Don'ts
 
@@ -547,12 +637,15 @@ The tokens above are normative for this file. All component values are **Propose
 - Don't place it on backgrounds that hurt legibility.
 - Don't alter the composition of the symbol or the typography.
 
-**Proposed, for interfaces**
+**Decision (2026-12-31), for interfaces**
 
 - Do let warm white and deep purple cover most of the layout, with medium purple in support.
 - Do keep text contrast at 4.5:1 or higher.
 - Don't put text or a logo in one purple on top of the other.
-- Do use mango on one element per screen.
+- Do use mango on one visible element at a time.
+- Don't use glass in cells over flat color, and never put it over other glass.
+- Don't tilt, bounce, or spin interface elements, and don't animate blur.
+- Don't hide essential information behind hover or a closed cell.
 - Don't write in mango on light backgrounds, and don't color the logo with it.
 - Don't add other accent colors to Yimall. Products have one each. Status colors are only for status messages.
 - Don't fill a layout with brand shapes. One large one is usually enough.
@@ -560,6 +653,20 @@ The tokens above are normative for this file. All component values are **Propose
 - Don't use shopping bags, boxes, carts, or marketplace screens to present the company.
 
 ## Brand Decisions
+
+Made by the brand owner on 2026-12-31:
+
+| Topic | Decision |
+| --- | --- |
+| Page intensity | The page is dynamic and interactive, with one leading moment per section, and the hero is the most intense. Replaces "everything else on the page stays quiet" of 2026-12-30. |
+| Motion | Convergence stays, and the interface also responds to the cursor, the finger, and the scroll, without bouncing. Extends the decision of 2026-12-30. |
+| Materials | Flat color, mesh, grain, and glass, with the limits in [Elevation & Depth](#elevation--depth). |
+| Bento Grid | Services and products, with one leading cell per grid, starting at three cells. Selected work stays outside. |
+| Layout and sections | Columns, margins, section spacing, and the job of each website section approved. Sections without real content stay hidden. |
+| Gradient mesh | Purple family only, in a dark and a light version. |
+| Logo and typography | Gradient details, type scale, and website type rules approved. The website navigation uses the distinctive element at 36px, as an exception to the small-size rule of 2026-12-30. |
+| Components | Component rules, five button levels, touch sizes, Lucide icons, and focus styles approved. The hero frames real work and is no longer decorative. |
+| Mango | One accent element visible at a time. Clarifies the decision of 2026-12-30. |
 
 Made by the brand owner on 2026-12-30:
 
