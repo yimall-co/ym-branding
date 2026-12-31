@@ -704,4 +704,5 @@ Needs production:
 - **Logo files:** straighten the edges of the symbol against its grid. Afterwards, export again the logos, the web package, the manual, and the mockups.
 - **Animated logo:** the convergence sequence, for video and for the website.
 - **Mango in print:** test and define its CMYK values, then add them here, to the color sheet, and to the manual.
+- **Phone mockup:** `mockups/home-phone-2.jpg` is a retouched photo with no source. It still shows the symbol in the navigation, a flat hero, and earlier copy. Replace its screens to match the current rules.
 - **Real content for mockups:** the website, video, and campaign pieces are samples made from the brand itself. Replace them with real work as it becomes available.

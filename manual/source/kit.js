@@ -41,12 +41,12 @@ const screens={
 hero:()=>`<div class="screen" style="background:#1C0832;color:#F5F1EB"><i class="island"></i>
 ${windowSymbol(.235,'left:30px;top:62px')}
 <div style="position:absolute;inset:auto 0 0;height:520px;background:linear-gradient(transparent,#1C0832 24%)"></div>
-<div style="position:absolute;left:24px;right:24px;top:66px;display:flex;justify-content:space-between">${logo('i','warm-white','height:44px')}</div>
+<div style="position:absolute;left:24px;right:24px;top:66px;display:flex;justify-content:space-between">${logo('e','warm-white','height:36px')}</div>
 <div style="position:absolute;left:24px;right:20px;bottom:44px"><h1 style="font-size:35px">${LINES.join('<br>')}</h1>
-<p style="margin:16px 0 22px;color:#C4B5E0">Software, contenido y marketing, con un solo equipo.</p><span class="btn accent">Cuéntanos tu proyecto</span></div></div>`,
-services:()=>`<div class="screen"><i class="island"></i><div style="padding:66px 24px 0"><div style="display:flex;justify-content:space-between;align-items:center">${logo('i','purple','height:44px')}${menu('#1C0832')}</div>
+<p style="margin:16px 0 22px">Yimall reúne software, contenido y marketing en un solo equipo.</p><span class="btn accent">Cuéntanos tu proyecto</span></div></div>`,
+services:()=>`<div class="screen"><i class="island"></i><div style="padding:66px 24px 0"><div style="display:flex;justify-content:space-between;align-items:center">${logo('e','purple','height:36px')}${menu('#1C0832')}</div>
 <h1 style="font-size:33px;margin:36px 0 26px">Un solo lugar, muchos especialistas</h1>
-${[['Software','Construimos aplicaciones y sistemas a tu medida.',1],['Contenido y video','Contamos tu historia con guion, grabación y edición.',2],['Marketing','Te ayudamos a vender con campañas medibles.',0]].map(([t,d,i])=>`<div style="display:grid;grid-template-columns:84px 1fr;gap:20px;align-items:center;padding:18px 0;border-top:1px solid #DDD4EC">${symbol(...[0,1,2].map(k=>k===i?'#1C0832':'#DDD4EC'))}<div><b style="font-size:20px;line-height:1.2;font-weight:700">${t}</b><p style="font-size:15px;margin-top:5px">${d}</p></div></div>`).join('')}</div></div>`,
+${[['Software','Construimos aplicaciones y sistemas a tu medida.',1],['Contenido y video','Contamos tu historia con guion, grabación y edición.',2],['Marketing','Hacemos que te encuentren y te elijan.',0]].map(([t,d,i])=>`<div style="display:grid;grid-template-columns:84px 1fr;gap:20px;align-items:center;padding:18px 0;border-top:1px solid #DDD4EC">${symbol(...[0,1,2].map(k=>k===i?'#1C0832':'#DDD4EC'))}<div><b style="font-size:20px;line-height:1.2;font-weight:700">${t}</b><p style="font-size:15px;margin-top:5px">${d}</p></div></div>`).join('')}</div></div>`,
 login:()=>`<div class="screen"><i class="island"></i><div style="padding:96px 24px 0">${logo('h','purple','width:180px;margin-bottom:28px')}
 <div style="background:#fff;border-radius:12px;padding:26px 22px"><h2 style="font-size:28px;line-height:1.2;margin-bottom:14px">Iniciar sesión</h2>
 <b style="font-weight:600">Correo electrónico</b><div style="height:46px;border:1px solid #6F56A0;border-radius:8px;margin:4px 0 16px;padding:10px 12px">hola@yimall.co</div>
@@ -54,10 +54,9 @@ login:()=>`<div class="screen"><i class="island"></i><div style="padding:96px 24
 <div style="display:flex;gap:9px;align-items:center;margin-bottom:18px"><i style="width:22px;height:22px;border:1px solid #6F56A0;border-radius:5px"></i>Recordarme</div>
 <span class="btn" style="display:block;text-align:center">Iniciar sesión</span></div></div></div>`};
 // Desktop landing page, 1440 x 900
-const landing=()=>`<div style="position:relative;width:1440px;height:900px;overflow:hidden;background:#1C0832;color:#F5F1EB">
+const landing=()=>`<div style="position:relative;width:1440px;height:900px;overflow:hidden;background:radial-gradient(60% 70% at 85% 15%,rgba(111,86,160,.95),transparent 72%),radial-gradient(55% 60% at 45% 100%,#402D63,transparent 74%),#1C0832;color:#F5F1EB">
 ${windowSymbol(.6,'left:556px;top:-130px')}
-<div style="position:absolute;left:64px;right:64px;top:36px;height:84px;display:flex;align-items:center;gap:40px">${logo('h','warm-white','width:184px')}</div>
-<nav style="position:absolute;left:330px;top:74px;display:flex;gap:34px;font-weight:600">${['Servicios','Trabajo','Productos'].map(t=>`<span>${t}</span>`).join('')}</nav>
+<div style="position:absolute;left:64px;right:64px;top:24px;height:64px;padding:0 8px 0 20px;display:flex;align-items:center;gap:32px;border-radius:999px;background:rgba(28,8,50,.72);backdrop-filter:blur(20px) saturate(170%);border:1px solid rgba(245,241,235,.16);box-shadow:inset 0 1px 0 rgba(245,241,235,.28)">${logo('e','warm-white','height:36px')}<nav style="display:flex;gap:30px;font-weight:600">${['Servicios','Trabajo','Productos'].map(t=>`<span>${t}</span>`).join('')}</nav><span class="btn" style="margin-left:auto;padding:14px 24px;background:#F5F1EB;color:#1C0832">Cuéntanos tu proyecto</span></div>
 <div style="position:absolute;left:64px;top:262px;width:600px"><h1 style="font-weight:800;font-size:60px;line-height:1.02;letter-spacing:-.03em">${['Construimos<br>tu producto.','Contamos<br>su historia.','Te ayudamos<br>a venderlo.'].join('<br>')}</h1>
-<p style="font-size:21px;margin:28px 0 30px;color:#C4B5E0;max-width:430px">Software, contenido y marketing, con un solo equipo.</p>
+<p style="font-size:21px;margin:28px 0 30px;max-width:430px">Yimall reúne software, contenido y marketing en un solo equipo.</p>
 <span class="btn accent" style="font-size:18px;padding:19px 32px">Cuéntanos tu proyecto</span></div></div>`;

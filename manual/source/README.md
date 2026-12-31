@@ -4,7 +4,7 @@ The manual, three of the mockups, the color sheet, and the social image are web 
 
 | File | Contents |
 | --- | --- |
-| `manual.html` | The 29 pages of the manual, at 1920 x 1080 |
+| `manual.html` | The 31 pages of the manual, at 1920 x 1080 |
 | `mockups.html` | `#website`, `#social-video`, and `#campaign-poster`, at 3000 x 2000 |
 | `color-sheet.html` | [`colors/yimall-colors.png`](../../colors/yimall-colors.png), at 2160 x 2160 |
 | `social-image.html` | [`web/social-image.png`](../../web/social-image.png), at 1200 x 630 |
