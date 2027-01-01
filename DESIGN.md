@@ -395,6 +395,17 @@ Contrast ratios, calculated with the WCAG formula:
 - **Secondary text:** do not use `#C4B5E0` on the dark version, because it drops to 3.14:1 on the light areas. Use warm white at a smaller size or lighter weight.
 - **Tints:** this extends the use of `#6F56A0` and `#DDD4EC`, approved above for borders, to the mesh.
 
+**Decision (2026-12-31).** The website has a light and a dark theme. It follows the system until the person picks one.
+
+| Role | Light | Dark |
+| --- | --- | --- |
+| Page | Warm white | Deep purple |
+| Text | Deep purple | Warm white |
+| Mesh (hero, contact) | Light version | Dark version |
+| Logo and distinctive element | `*-purple` | `*-warm-white` |
+
+Brand cells keep their purples in both themes, mango stays a fill, and forms stay on a white card so that status colors remain on a light surface.
+
 **Decision (2026-12-31).** Cells and cursor light:
 
 | Element | Color |
@@ -658,6 +669,7 @@ Made by the brand owner on 2026-12-31:
 
 | Topic | Decision |
 | --- | --- |
+| Themes | The website has a light and a dark theme for every section, following the system by default. See [Colors](#colors). |
 | Page intensity | The page is dynamic and interactive, with one leading moment per section, and the hero is the most intense. Replaces "everything else on the page stays quiet" of 2026-12-30. |
 | Motion | Convergence stays, and the interface also responds to the cursor, the finger, and the scroll, without bouncing. Extends the decision of 2026-12-30. |
 | Materials | Flat color, mesh, grain, and glass, with the limits in [Elevation & Depth](#elevation--depth). |
