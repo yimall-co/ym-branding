@@ -2,7 +2,7 @@
 
 > **Fuente única de la verdad para agentes de IA.** Las instrucciones se editan solo aquí. `CLAUDE.md` únicamente importa este archivo: no le añadas contenido.
 
-Este repositorio (`yimall-co/ym-branding`) guarda la identidad visual de Yimall y se monta como submódulo en `docs/brand/` dentro del repositorio principal.
+Este repositorio (`yimall-co/ym-branding`) guarda la identidad visual de Yimall y se monta como submódulo en `docs/brand/yimall/` dentro del repositorio principal.
 
 ## Contexto
 
@@ -64,7 +64,7 @@ Este archivo no repite valores ni medidas de `DESIGN.md`. Al añadir una regla d
 - **Idioma:** `DESIGN.md`, los `README.md` y los nombres de archivo van en inglés. El manual, los textos de marca y este archivo van en español. Los textos para clientes tratan de «tú».
 - **Archivos y carpetas:** `kebab-case`. `AGENTS.md`, `CLAUDE.md`, `DESIGN.md` y `README.md` conservan su nombre estándar.
 - **Commits:** los hace una persona, con formato *Conventional Commits* en inglés y sin atribución a la IA.
-- **Entrega del submódulo:** primero se integra el cambio en este repositorio mediante una rama y un *pull request* a `main`. Después se actualiza la referencia a `docs/brand` en el repositorio principal.
+- **Entrega del submódulo:** primero se integra el cambio en este repositorio mediante una rama y un *pull request* a `main`. Después se actualiza la referencia a `docs/brand/yimall` en el repositorio principal.
 
 ## Antes de dar una tarea por terminada
 

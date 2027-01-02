@@ -256,7 +256,7 @@ If rules conflict, a Decision wins over the Manual, and the Manual wins over eve
 
 **Decision (2026-12-30).** This file is the main reference for the brand. The [brand manual, second edition](manual/yimall-essential-brand-manual.pdf) presents these rules in Spanish for clients and suppliers. If the two differ, this file wins and the manual must be corrected from its [source](manual/source/).
 
-The evidence behind the 2026-12-30 changes is in the [brand audit](../audit/AUDIT-002-marca-y-sistema-visual.md) (in Spanish, in the main Yimall repository).
+The evidence behind the 2026-12-30 changes is in the [brand audit](../../audit/AUDIT-002-marca-y-sistema-visual.md) (in Spanish, in the main Yimall repository).
 
 ## Overview
 
